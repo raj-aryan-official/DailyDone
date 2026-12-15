@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+/*
+  Minimal white tokens. One neutral palette, thin borders, no shadows to speak
+  of, and colour only for priority and status.
+*/
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-ink: #111827;
+  --color-ink-soft: #6b7280;
+  --color-ink-faint: #9ca3af;
+  --color-line: #e5e7eb;
+
+  --radius-card: 10px;
+  --radius-dialog: 14px;
+}
+
+:root {
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-2: #f7f8fa;
+  --app-text: #111827;
+  --app-muted: #6b7280;
+  --app-border: #e5e7eb;
+  --app-accent: #111827;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    background: #ffffff;
+    color: #111827;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+  }
+  input[type='date'],
+  input[type='time'] {
+    color-scheme: light;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .app-card {
+    border-radius: 10px;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+  }
+  .app-btn {
+    display: inline-flex;
+    height: 34px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding-inline: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  .app-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  .app-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .app-btn-primary {
+    background: #111827;
+    color: #ffffff;
+    border: 1px solid #111827;
+  }
+  .app-btn-primary:hover {
+    background: #000000;
+  }
+  .app-btn-secondary {
+    background: #ffffff;
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+  }
+  .app-btn-secondary:hover {
+    background: var(--app-surface-2);
+  }
+  .app-btn-ghost {
+    color: var(--app-muted);
+    border: 1px solid transparent;
+  }
+  .app-btn-ghost:hover {
+    background: var(--app-surface-2);
+    color: var(--app-text);
+  }
+  .app-btn-danger {
+    background: #ffffff;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  .app-btn-danger:hover {
+    background: #fef2f2;
+  }
+  .app-input {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--app-border);
+    background: #ffffff;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    color: var(--app-text);
+    outline: none;
+  }
+  .app-input:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 1px #111827;
+  }
+  .app-input::placeholder {
+    color: var(--app-muted);
+  }
+  .app-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--app-muted);
+  }
+  .app-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 6px;
+    background: var(--app-surface-2);
+    padding: 2px 7px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--app-muted);
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
